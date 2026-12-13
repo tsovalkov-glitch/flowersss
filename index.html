@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L’ATELIER FLORE — Бутик авторской флористики</title>
+  
+  <!-- Премиальная типографика: Cormorant Garamond + Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Кастомный курсор для десктопа -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Верхняя навигация -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__main">L’ATELIER FLORE</span>
+        <span class="logo__sub">BOTANICAL BOUTIQUE</span>
+      </a>
+
+      <nav class="nav" id="desktopNav">
+        <a href="#catalog" class="nav__link">Коллекция</a>
+        <a href="#about" class="nav__link">Философия</a>
+        <a href="#advantages" class="nav__link">Преимущества</a>
+        <a href="#gallery" class="nav__link">Галерея</a>
+        <a href="#reviews" class="nav__link">Отзывы</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-trigger" id="headerCartBtn" aria-label="Открыть корзину">
+          <span class="cart-trigger__text">Корзина</span>
+          <span class="cart-trigger__count" id="headerCartCount">0</span>
+        </button>
+
+        <button class="burger" id="burgerBtn" aria-label="Меню">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Анимированное мобильное меню -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu__bg"></div>
+    <div class="mobile-menu__content">
+      <nav class="mobile-nav">
+        <a href="#catalog" class="mobile-nav__link">01. Коллекция букетов</a>
+        <a href="#about" class="mobile-nav__link">02. О нашем ателье</a>
+        <a href="#advantages" class="mobile-nav__link">03. Сервис и свежесть</a>
+        <a href="#gallery" class="mobile-nav__link">04. Галерея работ</a>
+        <a href="#reviews" class="mobile-nav__link">05. Отзывы клиентов</a>
+        <a href="#contacts" class="mobile-nav__link">06. Контакты</a>
+      </nav>
+      <div class="mobile-menu__footer">
+        <p>Ежедневно с 09:00 до 22:00</p>
+        <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero" id="hero">
+      <div class="hero__media">
+        <img 
+          src="photos/hero.jpeg" 
+          alt="Роскошный авторский букет L’ATELIER FLORE" 
+          class="hero__img js-smart-img"
+          data-fallback-title="Главное фото витрины"
+          data-fallback-file="photos/hero"
+        />
+        <div class="hero__overlay"></div>
+      </div>
+
+      <!-- Декоративные ботанические акценты -->
+      <div class="hero__floating-badge reveal-up" style="--delay: 0.6s">
+        <span class="badge-dot"></span>
+        <span>Свежая поставка из Эквадора и Голландии — сегодня в 07:00</span>
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__content">
+          <p class="hero__eyebrow reveal-up" style="--delay: 0.1s">АВТОРСКАЯ ФЛОРИСТИКА ВЫСОКОЙ МОДЫ</p>
+          <h1 class="hero__title reveal-up" style="--delay: 0.25s">
+            Цветы, которые <em>говорят</em> за вас
+          </h1>
+          <p class="hero__subtitle reveal-up" style="--delay: 0.4s">
+            Создаём чувственные букеты с характером и архитектурой живого сада. 
+            Бережная доставка в аквабоксах по городу за 60 минут.
+          </p>
+          <div class="hero__buttons reveal-up" style="--delay: 0.55s">
+            <a href="#catalog" class="btn btn--primary">Выбрать букет</a>
+            <a href="#about" class="btn btn--ghost">О философии бутика</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#catalog" class="scroll-indicator" aria-label="Листать вниз">
+        <span>Листайте</span>
+        <div class="scroll-indicator__line"></div>
+      </a>
+    </section>
+
+    <!-- 2. КАТАЛОГ ЦВЕТОВ -->
+    <section class="section catalog" id="catalog">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">КОЛЛЕКЦИЯ СЕЗОНА</span>
+          <h2 class="section-title">Избранные композиции</h2>
+          <p class="section-desc">Каждый букет собирается вручную непосредственно перед отправкой — мы не храним готовые композиции на витрине.</p>
+        </div>
+
+        <!-- Панель фильтрации по категориям и цене -->
+        <div class="filter-bar reveal-on-scroll">
+          <div class="categories" id="categoryFilters" role="tablist">
+            <!-- Кнопки категорий рендерятся из catalog.js -->
+          </div>
+
+          <div class="price-filter">
+            <label for="priceRange" class="price-filter__label">
+              Бюджет до: <strong id="priceValue">25 000 ₽</strong>
+            </label>
+            <input 
+              type="range" 
+              id="priceRange" 
+              min="3000" 
+              max="25000" 
+              step="500" 
+              value="25000"
+              class="price-slider"
+            />
+          </div>
+        </div>
+
+        <!-- Сетка товаров -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Карточки генерируются через app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. О НАС (ИСТОРИЯ И ЭСТЕТИКА) -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__media reveal-on-scroll">
+            <div class="about__img-wrap">
+              <img 
+                src="photos/about.jpeg" 
+                alt="Интерьер цветочного ателье" 
+                class="about__img js-smart-img"
+                data-fallback-title="Атмосфера ателье"
+                data-fallback-file="photos/about"
+              />
+            </div>
+            <div class="about__quote-card">
+              <p>«Мы отказываемся от тугих шаров и шуршащей плёнки. В каждом букете должен оставаться воздух, движение и дыхание живого стебля».</p>
+              <span>— Основательница студии</span>
+            </div>
+          </div>
+
+          <div class="about__content reveal-on-scroll">
+            <span class="section-tag">О НАШЕМ АТЕЛЬЕ</span>
+            <h2 class="section-title">Эстетика природной <em>небрежности</em> и роскоши</h2>
+            <p class="about__text">
+              <strong>L’ATELIER FLORE</strong> начался с любви к редким садовым сортам роз Дэвида Остина, пионовидным тюльпанам и фактурной зелени. Мы рассматриваем флористику как современное искусство на стыке скульптуры и парфюмерии.
+            </p>
+            <p class="about__text">
+              Трижды в неделю мы получаем прямые поставки с лучших плантаций мира и локальных фермерских теплиц. Каждый букет упаковывается в дизайнерскую матовую кальку, перевязывается шёлковой лентой ручного окрашивания и сопровождается конвертом с вашими тёплыми словами.
+            </p>
+
+            <div class="about__stats">
+              <div class="stat-item">
+                <span class="stat-item__num">60 мин</span>
+                <span class="stat-item__label">среднее время доставки</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__num">7+ дней</span>
+                <span class="stat-item__label">гарантия стойкости цветов</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-item__num">100%</span>
+                <span class="stat-item__label">фото букета до отправки</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. НАШИ ПРЕИМУЩЕСТВА -->
+    <section class="section advantages" id="advantages">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">СЕРВИС БУТИКА</span>
+          <h2 class="section-title">Детали, создающие впечатление</h2>
+        </div>
+
+        <div class="advantages-grid">
+          <article class="adv-card reveal-on-scroll">
+            <span class="adv-card__num">01</span>
+            <h3 class="adv-card__title">Безупречная свежесть</h3>
+            <p class="adv-card__text">Храним цветы в специальных флористических камерах при температуре +4°C и идеальной влажности. Никаких увядающих бутонов.</p>
+          </article>
+
+          <article class="adv-card reveal-on-scroll" style="--delay: 0.1s">
+            <span class="adv-card__num">02</span>
+            <h3 class="adv-card__title">Авторский почерк</h3>
+            <p class="adv-card__text">Флористы с художественным образованием подбирают оттенки и фактуры так, чтобы букет раскрывался по-новому каждый день.</p>
+          </article>
+
+          <article class="adv-card reveal-on-scroll" style="--delay: 0.2s">
+            <span class="adv-card__num">03</span>
+            <h3 class="adv-card__title">Бережная доставка на воде</h3>
+            <p class="adv-card__text">Транспортируем композиции в транспортировочных вазах-аквабоксах и защитных кофрах, чтобы цветы не пострадали в пути.</p>
+          </article>
+
+          <article class="adv-card reveal-on-scroll" style="--delay: 0.3s">
+            <span class="adv-card__num">04</span>
+            <h3 class="adv-card__title">Забота после вручения</h3>
+            <p class="adv-card__text">К каждому заказу прилагаем фирменную открытку, подкормку Chrysal и понятную инструкцию по уходу за цветами.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ГАЛЕРЕЯ РАБОТ -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">ПОРТФОЛИО</span>
+          <h2 class="section-title">Моменты красоты в деталях</h2>
+          <p class="section-desc">Нажмите на любую фотографию, чтобы рассмотреть фактуру лепестков ближе.</p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Генерируется из catalog.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ОТЗЫВЫ КЛИЕНТОВ -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag">ВПЕЧАТЛЕНИЯ</span>
+          <h2 class="section-title">Истории наших клиентов</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal-on-scroll">
+            <div class="review-card__stars">★★★★★</div>
+            <p class="review-card__text">«Заказывала букет из пионовидных роз маме на юбилей. Перед отправкой прислали видео букета, курьер приехал минута в минуту в белых перчатках. Мама в восторге, цветы стояли почти две недели!»</p>
+            <div class="review-card__author">
+              <strong>Екатерина В.</strong>
+              <span>Заказ: «Дыхание Прованса»</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal-on-scroll" style="--delay: 0.15s">
+            <div class="review-card__stars">★★★★★</div>
+            <p class="review-card__text">«Единственный магазин, где букеты выглядят как с обложки европейского журнала, а не как стандартный рынок. Очень нежная упаковка, аромат на всю квартиру. Теперь за цветами только сюда».</p>
+            <div class="review-card__author">
+              <strong>Александр М.</strong>
+              <span>Заказ: «Утренний шёлк»</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal-on-scroll" style="--delay: 0.3s">
+            <div class="review-card__stars">★★★★★</div>
+            <p class="review-card__text">«Брала шляпную коробку для подруги на выписку из роддома. Флорист помог подобрать оттенки под интерьер палаты, подписали открытку каллиграфическим почерком. Высший уровень сервиса».</p>
+            <div class="review-card__author">
+              <strong>Мария Л.</strong>
+              <span>Заказ: «Нежность облаков»</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. КОНТАКТЫ -->
+    <section class="section contacts" id="contacts">
+      <div class="container">
+        <div class="contacts-box reveal-on-scroll">
+          <div class="contacts-box__info">
+            <span class="section-tag">ЖДЁМ ВАС В ГОСТИ</span>
+            <h2 class="section-title">Контакты ателье</h2>
+            <p class="contacts-box__lead">Приходите выбрать цветы лично за чашкой травяного чая или оформите заказ онлайн с доставкой по городу.</p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-list__label">Адрес бутика</span>
+                <strong>ул. Малая Бронная, 24, стр. 1</strong>
+              </li>
+              <li>
+                <span class="contact-list__label">Телефон и мессенджеры</span>
+                <a href="tel:+74951234567"><strong>+7 (495) 123-45-67</strong></a>
+              </li>
+              <li>
+                <span class="contact-list__label">Часы работы</span>
+                <strong>Ежедневно с 09:00 до 22:00</strong>
+              </li>
+            </ul>
+
+            <div class="socials">
+              <a href="#contacts" class="social-pill">Telegram</a>
+              <a href="#contacts" class="social-pill">WhatsApp</a>
+              <a href="#contacts" class="social-pill">Instagram*</a>
+            </div>
+          </div>
+
+          <div class="contacts-box__visual">
+            <div class="boutique-card">
+              <p class="boutique-card__tag">ИНДИВИДУАЛЬНЫЙ ЗАКАЗ</p>
+              <h3>Нужен особый букет под ваш бюджет и повод?</h3>
+              <p>Соберём композицию по вашим пожеланиям, согласуем состав по фото и доставим точно ко времени.</p>
+              <a href="#catalog" class="btn btn--primary">Перейти в каталог</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="logo__main">L’ATELIER FLORE</span>
+        <p>Искусство дарить эмоции на языке живых цветов.</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О студии</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Доставка и контакты</a>
+      </div>
+
+      <div class="footer__copy">
+        <p>© 2026 L’ATELIER FLORE. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ПЛАВАЮЩАЯ КОРЗИНА -->
+  <button class="floating-cart" id="floatingCartBtn" aria-label="Открыть корзину">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M6 7h12l1 13H5L6 7z"/>
+      <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+    </svg>
+    <span class="floating-cart__badge" id="floatingCartCount">0</span>
+  </button>
+
+  <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ О ДОБАВЛЕНИИ -->
+  <div class="toast" id="toast">
+    <span class="toast__icon">✓</span>
+    <span class="toast__text" id="toastText">Букет добавлен в корзину</span>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ И ОФОРМЛЕНИЯ ЗАКАЗА -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer__header">
+      <h3>Ваш заказ</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="cart-drawer__body" id="cartBody">
+      <!-- Список товаров или сообщение о пустой корзине -->
+    </div>
+
+    <div class="cart-drawer__footer" id="cartFooter">
+      <div class="cart-summary">
+        <div class="cart-summary__row">
+          <span>Доставка в аквабоксе</span>
+          <span>Бесплатно</span>
+        </div>
+        <div class="cart-summary__row cart-summary__row--total">
+          <span>Итого к оплате</span>
+          <strong id="cartTotalPrice">0 ₽</strong>
+        </div>
+      </div>
+
+      <!-- Форма оформления заказа -->
+      <form class="checkout-form" id="checkoutForm">
+        <h4 class="checkout-form__title">Детали доставки</h4>
+        
+        <div class="form-group">
+          <input type="text" id="customerName" required placeholder="Ваше имя *" />
+        </div>
+        
+        <div class="form-group">
+          <input type="tel" id="customerPhone" required placeholder="Телефон для связи *" />
+        </div>
+        
+        <div class="form-group">
+          <input type="text" id="customerAddress" required placeholder="Адрес доставки (улица, дом, кв.) *" />
+        </div>
+
+        <div class="form-group">
+          <textarea id="customerNote" rows="2" placeholder="Текст для бесплатной открытки (необязательно)"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">Оформить заказ</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА ФОТО (ЛАЙТБОКС) -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">✕</button>
+    <div class="lightbox__content">
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Подключаем конфиг товаров и логику -->
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
